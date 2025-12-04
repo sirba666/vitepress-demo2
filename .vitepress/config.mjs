@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   // base 设置成你的github仓库名
-  base: '/vitepress-demo1/',
+  base: '/vitepress-demo2/',
   title: "Sirba's Zone",
   description: "A VitePress Site",
   themeConfig: {

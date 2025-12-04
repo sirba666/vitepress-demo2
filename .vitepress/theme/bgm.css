@@ -12,7 +12,6 @@ body .vp-app .vp-home::before {
   left: 0;
   width: 100% !important; /* 强制占满宽度 */
   height: 100vh !important; /* 强制占满整个屏幕高度 */
-  background-image: url('/vitepress-demo1/docs/public/images/a.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
   background-attachment: fixed !important;

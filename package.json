@@ -6,7 +6,7 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build && rimraf docs && cpr .vitepress/dist docs",
+    "docs:build": "vitepress build && cpr .vitepress/public .vitepress/dist && rimraf docs && cpr .vitepress/dist docs",
     "docs:preview": "vitepress preview"
   }
 }

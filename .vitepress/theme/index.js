@@ -9,7 +9,7 @@ export default {
       const style = document.createElement('style')
       style.textContent = `
         body {
-          background-image: url('/vitepress-demo1/docs/public/images/a.jpg') !important;
+          background-image: url('${import.meta.env.BASE_URL}images/a.jpg') !important;
           background-size: cover !important;
           background-position: center !important;
           background-attachment: fixed !important;
