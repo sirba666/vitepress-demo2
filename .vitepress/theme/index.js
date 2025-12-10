@@ -8,12 +8,17 @@ export default {
     onMounted(() => {
       const style = document.createElement('style')
       style.textContent = `
-        body {
+        /* 把背景放在首页容器的 ::before，确保在内容后面显示（匹配编译后类名） */
+        .Layout .VPHome::before {
+          content: "";
+          position: absolute;
+          inset: 0 0 0 0;
           background-image: url('${import.meta.env.BASE_URL}images/a.jpg') !important;
           background-size: cover !important;
           background-position: center !important;
           background-attachment: fixed !important;
-          opacity: 0.9 !important;
+          opacity: 0.3 !important;
+          z-index: -1 !important;
         }
         /* 加到 theme/index.js 的动态样式里 */
 .vp-doc {

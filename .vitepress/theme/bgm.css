@@ -1,11 +1,12 @@
 
 /* 用更具体的选择器（针对VitePress默认结构） */
-body .vp-app .vp-home {
+/* 匹配构建后 VitePress 使用的大写类名 */
+.Layout .VPHome {
   position: relative;
   z-index: 0;
 }
 
-body .vp-app .vp-home::before {
+.Layout .VPHome::before {
   content: "";
   position: absolute;
   top: 0;
@@ -18,3 +19,101 @@ body .vp-app .vp-home::before {
   opacity: 0.3 !important;
   z-index: -1 !important; /* 确保在最底层 */
 }
+
+/* -------------------------
+   Typography & UI polishing
+   适用于首页和通用控件的样式增强
+   ------------------------- */
+
+:root {
+  --site-font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --heading-font-weight: 700;
+  --body-font-weight: 400;
+  --muted-color: #555;
+  --brand-color: #0b6cf0;
+  --card-bg: rgba(255,255,255,0.88);
+}
+
+/* 全局字体与基础行高 */
+html, body {
+  font-family: var(--site-font-sans) !important;
+  font-weight: var(--body-font-weight) !important;
+  line-height: 1.6 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* 首页主标题与副标题 */
+.VPHero .heading { 
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.VPHero .heading .name {
+  font-size: 2.25rem !important;
+  font-weight: var(--heading-font-weight) !important;
+  letter-spacing: -0.5px;
+  color: #111 !important;
+}
+.VPHero .heading .text {
+  font-size: 1.05rem !important;
+  color: var(--muted-color) !important;
+}
+.VPHero .tagline {
+  margin-top: .5rem;
+  color: var(--muted-color) !important;
+  font-weight: 500;
+}
+
+/* 按钮样式加强 */
+.VPButton {
+  border-radius: 999px !important;
+  padding: .6rem 1.1rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(12,40,80,0.06) !important;
+}
+.VPButton.brand {
+  background: linear-gradient(180deg, var(--brand-color), #0a5ed6) !important;
+  color: #fff !important;
+}
+.VPButton.alt {
+  background: transparent !important;
+  color: var(--brand-color) !important;
+  border: 1px solid rgba(11,108,240,0.12) !important;
+}
+
+/* 首页特性卡片 */
+.VPFeatures .box {
+  background: var(--card-bg) !important;
+  padding: 1.25rem !important;
+  border-radius: 12px !important;
+  transition: transform .18s ease, box-shadow .18s ease !important;
+}
+.VPFeatures .box:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 10px 30px rgba(12,40,80,0.08) !important;
+}
+.VPFeatures .title {
+  font-size: 1.125rem !important;
+  margin-bottom: .5rem;
+  color: #0f1724 !important;
+}
+.VPFeatures .details {
+  color: var(--muted-color) !important;
+}
+
+/* 文档主体背景保持半透明，但更柔和 */
+.vp-doc {
+  background-color: rgba(255,255,255,0.92) !important;
+  padding: 2rem !important;
+  border-radius: 12px !important;
+}
+
+/* 响应式调整：小屏时减少 hero 字体与卡片间距 */
+@media (max-width: 640px) {
+  .VPHero .heading .name { font-size: 1.6rem !important; }
+  .VPFeatures .box { padding: 1rem !important; }
+}
+
+/* 确保首页容器定位正确以显示 ::before */
+.Layout .VPHome { position: relative; overflow: visible; }

@@ -10,15 +10,23 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Examples', link: '/markdown-examples' }
+      { text: '博客', link: '/blog' },
+      { text: '项目', link: '/projects' },
+      { text: '写作', link: '/writing' },
+      { text: '关于', link: '/aboutme' },
+      { text: '联系', link: '/contact' }
     ],
 
     sidebar: [
       {
-        text: 'Examples',
+        text: '主导航',
         items: [
-          { text: 'Markdown Examples', link: '/markdown-examples' },
-          { text: 'Runtime API Examples', link: '/api-examples' }
+          { text: '首页', link: '/' },
+          { text: '博客', link: '/blog' },
+          { text: '项目', link: '/projects' },
+          { text: '写作', link: '/writing' },
+          { text: '关于我', link: '/aboutme' },
+          { text: '联系我', link: '/contact' }
         ]
       }
     ],
