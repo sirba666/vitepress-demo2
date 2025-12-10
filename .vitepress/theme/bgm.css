@@ -1,23 +1,10 @@
 
 /* 用更具体的选择器（针对VitePress默认结构） */
 /* 匹配构建后 VitePress 使用的大写类名 */
-.Layout .VPHome {
+.Layout {
   position: relative;
   z-index: 0;
-}
-
-.Layout .VPHome::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important; /* 强制占满宽度 */
-  height: 100vh !important; /* 强制占满整个屏幕高度 */
-  background-size: cover !important;
-  background-position: center !important;
-  background-attachment: fixed !important;
-  opacity: 0.3 !important;
-  z-index: -1 !important; /* 确保在最底层 */
+  overflow: visible;
 }
 
 /* -------------------------
@@ -104,7 +91,8 @@ html, body {
 
 /* 文档主体背景保持半透明，但更柔和 */
 .vp-doc {
-  background-color: rgba(255,255,255,0.92) !important;
+  /* 减小主体白色遮挡以便背景图片更明显 */
+  background-color: rgba(255,255,255,0.78) !important;
   padding: 2rem !important;
   border-radius: 12px !important;
 }
@@ -115,5 +103,5 @@ html, body {
   .VPFeatures .box { padding: 1rem !important; }
 }
 
-/* 确保首页容器定位正确以显示 ::before */
-.Layout .VPHome { position: relative; overflow: visible; }
+/* 确保 Layout 定位正确以显示 ::before（用于全局背景） */
+.Layout { position: relative; overflow: visible; }

@@ -8,8 +8,8 @@ export default {
     onMounted(() => {
       const style = document.createElement('style')
       style.textContent = `
-        /* 把背景放在首页容器的 ::before，确保在内容后面显示（匹配编译后类名） */
-        .Layout .VPHome::before {
+        /* 把背景放在整个 Layout 的 ::before，应用到所有页面 */
+        .Layout::before {
           content: "";
           position: absolute;
           inset: 0 0 0 0;
@@ -17,8 +17,9 @@ export default {
           background-size: cover !important;
           background-position: center !important;
           background-attachment: fixed !important;
-          opacity: 0.3 !important;
+          opacity: 0.6 !important; /* 提高背景可见度 */
           z-index: -1 !important;
+          pointer-events: none !important;
         }
         /* 加到 theme/index.js 的动态样式里 */
 .vp-doc {
